@@ -51,6 +51,11 @@ struct FirstView: View {
                 ForEach(tasksArray) { task in Text(task.taskItem)
                 }
                 
+                .onDelete {
+                    offsets in self.tasksArray.remove(atOffsets: offsets)
+                    persistTasks()
+                }
+                
                 .onMove { from, to in
                     // リストの並び替え時の処理を設定
                     replaceRow(from, to)
@@ -70,6 +75,13 @@ struct FirstView: View {
     // 並び替え処理と並び替え後の保存
     func replaceRow(_ from: IndexSet, _ to: Int){
         tasksArray.move(fromOffsets: from, toOffset: to) // 配列内での並び替え
+        if let encodedArray = try? JSONEncoder().encode(tasksArray){
+            tasksData = encodedArray // エンコードできたらAppStorageに渡す(保存・更新)
+        }
+    }
+    
+    // 並び替え処理と並び替え後の保存
+    func persistTasks(){
         if let encodedArray = try? JSONEncoder().encode(tasksArray){
             tasksData = encodedArray // エンコードできたらAppStorageに渡す(保存・更新)
         }
