@@ -52,7 +52,8 @@ struct FirstView: View {
                 }
                 
                 .onDelete {
-                    offsets in self.tasksArray.remove(atOffsets: offsets)
+                    offsets in
+                    self.tasksArray.remove(atOffsets: offsets)
                     persistTasks()
                 }
                 
